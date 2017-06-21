@@ -52,7 +52,7 @@ This document describes the high level design of the PFC WD feature.
     action                                 = "drop"/"forward"      ; action taken by watchdog in case
                                                                    ; of PFC storm detection.
 ## 3.1 Counters DB
-; Defines schema for pause counters
+    ; Defines schema for pause counters
     key                                    = COUNTERS:rid          ; Port RID
     ; field                                = value
     SAI_PORT_STAT_PFC_0_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 0
