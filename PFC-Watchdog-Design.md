@@ -51,7 +51,8 @@ This document describes the high level design of the PFC WD feature.
                                                                    ; restored if no pause frames were received.
     action                                 = "drop"/"forward"      ; action taken by watchdog in case
                                                                    ; of PFC storm detection.
-## 3.1 Counters DB
+## 3.2 Counters DB
+### 3.2.1 PFC WD Table
     ; Defines schema for pause counters
     key                                    = COUNTERS:rid          ; Port RID
     ; field                                = value
@@ -71,3 +72,4 @@ This document describes the high level design of the PFC WD feature.
     SAI_PORT_STAT_PFC_5_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 5
     SAI_PORT_STAT_PFC_6_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 6
     SAI_PORT_STAT_PFC_7_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 7
+
