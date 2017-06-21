@@ -40,14 +40,34 @@ This document describes the high level design of the PFC WD feature.
 ## 3.1 App DB
 ### 3.1.1 PFC WD Table
     ; Defines PFC WD configuration
-    key           = PFC_WD_TABLE:config     ; configuration for watchdog
-    ; field       = value
-    state         = "enabled"/"disabled"    ; state of WD as configured by user
-    t0            = 1*3DIGIT                ; 
-                                            ; table defines the match/action a
-                                            ; specific set of match and actions.
-    ports         = [0-max_ports]*port_name ; the ports to which this ACL
-                                            ; table is applied, can be emtry
-                                            ; value annotations
-    port_name     = 1*64VCHAR               ; name of the port, must be unique
-    max_ports     = 1*5DIGIT                ; number of ports supported on the chip
+    key                                    = PFC_WD_TABLE:config   ; configuration for watchdog
+    ; field                                = value
+    state                                  = "enabled"/"disabled"  ; state of WD as configured by user
+    t0                                     = 1*3DIGIT              ; t0 pause duration in msecs time after which
+                                                                   ; queue is considered to be in PFC
+                                                                   ; storm, and watchdog action is triggered.
+    t1                                     = 1*3DIGIT              ; t1 time in msecs after which
+                                                                   ; queue in PFC storm state is
+                                                                   ; restored if no pause frames were received.
+    action                                 = "drop"/"forward"      ; action taken by watchdog in case
+                                                                   ; of PFC storm detection.
+## 3.1 Counters DB
+; Defines schema for pause counters
+    key                                    = COUNTERS:rid          ; Port RID
+    ; field                                = value
+    SAI_PORT_STAT_PFC_0_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 0
+    SAI_PORT_STAT_PFC_1_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 1
+    SAI_PORT_STAT_PFC_2_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 2
+    SAI_PORT_STAT_PFC_3_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 3
+    SAI_PORT_STAT_PFC_4_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 4
+    SAI_PORT_STAT_PFC_5_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 5
+    SAI_PORT_STAT_PFC_6_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 6
+    SAI_PORT_STAT_PFC_7_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 7
+    SAI_PORT_STAT_PFC_0_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 0
+    SAI_PORT_STAT_PFC_1_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 1
+    SAI_PORT_STAT_PFC_2_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 2
+    SAI_PORT_STAT_PFC_3_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 3
+    SAI_PORT_STAT_PFC_4_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 4
+    SAI_PORT_STAT_PFC_5_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 5
+    SAI_PORT_STAT_PFC_6_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 6
+    SAI_PORT_STAT_PFC_7_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 7
