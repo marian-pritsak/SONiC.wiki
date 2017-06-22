@@ -91,6 +91,15 @@ This document describes the high level design of the PFC WD feature.
     SAI_QUEUE_STAT_PACKETS_6               = 1*7DIGIT              ; queue 6 tx packets count
     SAI_QUEUE_STAT_PACKETS_7               = 1*7DIGIT              ; queue 7 tx packets count
 
+## 3.3 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
+```
+class PfcWdAction
+{
+   virtual sai_status_t DetectHandler(sai_object_t port, uint32_t queueId);
+   virtual sai_status_t RestoreHandler(sai_object_t port, uint32_t queueId);
+};
+```
+
 # 4 Flows
 ## 4.1 Reading SAI Counters
 All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read following values from SAI: SAI_PORT_STAT_PFC_[queue]_TX_PAUSE_DURATION, SAI_PORT_STAT_PFC_[queue]_RX_PKTS, SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES, SAI_QUEUE_STAT_PACKETS.
@@ -98,7 +107,7 @@ All port counters are stored in Counters DB. In order to have all required infor
 # [counters thread flow]
 
 ## 4.2 Watchdog Main Thread
-Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration. As different platforms might choose different handlers for mitigation and restoration. Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
+Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration. Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
 # [WD thread]
 
@@ -116,3 +125,5 @@ Forward action restoration handler returns reserved buffer value to initial valu
 ## 4.3 WD Drop Action
 
 # [TBD]
+
+# [TODO: Logging]
