@@ -31,16 +31,16 @@ This document describes the high level design of the PFC WD feature.
 | WD                       | Watchdog                                   |
 | ACL                      | Access Control List                        |
 
-# 2 PFC WD Subsystem Requirements Overview
-## 2.1 Functional requirements
+# 1 PFC WD Subsystem Requirements Overview
+## 1.1 Functional requirements
 
 - Support PFC (M)
 - Support PAUSE duration counters (M)
 - Support egress ACL for drop mitigation action (S)
 
-# 3 Modules Design
-## 3.1 App DB
-### 3.1.1 PFC WD Table
+# 2 Modules Design
+## 2.1 App DB
+### 2.1.1 PFC WD Table
     ; Defines PFC WD configuration
     key                                    = PFC_WD_TABLE:config   ; configuration for watchdog
     ; field                                = value
@@ -53,8 +53,8 @@ This document describes the high level design of the PFC WD feature.
                                                                    ; restored if no pause frames were received.
     action                                 = "drop"/"forward"      ; action taken by watchdog in case
                                                                    ; of PFC storm detection.
-## 3.2 Counters DB
-### 3.2.1 PFC WD Port Table
+## 2.2 Counters DB
+### 2.2.1 PFC WD Port Table
     ; Defines schema for pause counters
     key                                    = "COUNTERS":"oid"      ; Port OID
     ; field                                = value
@@ -91,7 +91,7 @@ This document describes the high level design of the PFC WD feature.
     SAI_QUEUE_STAT_PACKETS_6               = 1*7DIGIT              ; queue 6 tx packets count
     SAI_QUEUE_STAT_PACKETS_7               = 1*7DIGIT              ; queue 7 tx packets count
 
-## 3.3 Action Handlers
+## 2.3 Action Handlers
 As different platforms might choose different actions to be performed for mitigation and restoration, PfcWdAction class is defined to provide common interface for these handlers:
 ```cpp
 class PfcWdAction
@@ -101,29 +101,29 @@ class PfcWdAction
 };
 ```
 
-# 4 Flows
-## 4.1 Reading SAI Counters
+# 3 Flows
+## 3.1 Reading SAI Counters
 All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read following values from SAI: SAI_PORT_STAT_PFC_[queue]_TX_PAUSE_DURATION, SAI_PORT_STAT_PFC_[queue]_RX_PKTS, SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES, SAI_QUEUE_STAT_PACKETS.
 
 # [counters thread flow]
 
-## 4.2 Watchdog Main Thread
+## 3.2 Watchdog Main Thread
 Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration. Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
 # [WD thread]
 
-## 4.3 WD Forward Action
-### 4.3.1 Detect Handler
+## 3.3 WD Forward Action
+### 3.3.1 Detect Handler
 Forward action mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
 
 # [Forward action mark handler]
 
-### 4.3.2 Restore Handler
+### 3.3.2 Restore Handler
 Forward action restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
 # [Forward action unmark handler]
 
-## 4.3 WD Drop Action
+## 3.3 WD Drop Action
 
 # [TBD]
 
