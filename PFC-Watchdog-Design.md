@@ -58,7 +58,6 @@ This document describes the high level design of the PFC WD feature.
     ; Defines schema for pause counters
     key                                    = "COUNTERS":"oid"      ; Port OID
     ; field                                = value
-    SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES    = 1*7DIGIT              ; out port current occupancy in bytes
     SAI_PORT_STAT_PFC_0_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 0
     SAI_PORT_STAT_PFC_1_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 1
     SAI_PORT_STAT_PFC_2_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 2
@@ -91,3 +90,29 @@ This document describes the high level design of the PFC WD feature.
     SAI_QUEUE_STAT_PACKETS_5               = 1*7DIGIT              ; queue 5 tx packets count
     SAI_QUEUE_STAT_PACKETS_6               = 1*7DIGIT              ; queue 6 tx packets count
     SAI_QUEUE_STAT_PACKETS_7               = 1*7DIGIT              ; queue 7 tx packets count
+
+# 4 Flows
+## 4.1 Reading SAI Counters
+All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read following values from SAI: SAI_PORT_STAT_PFC_[queue]_TX_PAUSE_DURATION, SAI_PORT_STAT_PFC_[queue]_RX_PKTS, SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES, SAI_QUEUE_STAT_PACKETS.
+
+# [counters thread flow]
+
+## 4.2 Watchdog Main Thread
+Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration. As different platforms might choose different handlers for mitigation and restoration. Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
+
+# [WD thread]
+
+## 4.3 WD Forward Action
+### 4.3.1 Mitigation Handler
+Forward action mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
+
+# [Forward action mark handler]
+
+### 4.3.2 Restoration Handler
+Forward action restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
+
+# [Forward action unmark handler]
+
+## 4.3 WD Drop Action
+
+# [TBD]
