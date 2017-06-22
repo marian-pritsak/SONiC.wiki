@@ -20,6 +20,7 @@
 
 # About this Manual
 This document provides general information about the PFC Watchdog feature implementation in SONiC.
+PFC watchdog is designed to detect and mitigate PFC storm received for each port. PFC pause frames is used in lossless Ethernet to pause the link partner from sending packets. Such back-pressure mechanism could propagate to the whole network and cause the network stop forwarding traffic. PFC watchdog is to detect abnormal back-pressure caused by receiving excessive PFC pause frames, and mitigate such situation by disable PFC caused pause temporarily. PFC watchdog has three function blocks, i.e. detection, mitigation and restoration.
 # Scope
 This document describes the high level design of the PFC WD feature.
 # Definitions/Abbreviation
