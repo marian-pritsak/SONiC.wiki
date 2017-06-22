@@ -113,12 +113,12 @@ Watchdog is a separate thread running as part of orchagent daemon. It is respons
 # [WD thread]
 
 ## 4.3 WD Forward Action
-### 4.3.1 Mitigation Handler
+### 4.3.1 Detect Handler
 Forward action mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
 
 # [Forward action mark handler]
 
-### 4.3.2 Restoration Handler
+### 4.3.2 Restore Handler
 Forward action restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
 # [Forward action unmark handler]
