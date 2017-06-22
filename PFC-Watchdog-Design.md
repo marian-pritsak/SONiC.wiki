@@ -110,18 +110,18 @@ All port counters are stored in Counters DB. In order to have all required infor
 ## 3.2 Watchdog Main Thread
 Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration. Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
-# [WD thread]
+# [WD thread flow]
 
 ## 3.3 WD Forward Action
 ### 3.3.1 Detect Handler
 Forward action mitigation handler disables PFC on marked queue and sets its reserved buffer to 0.
 
-# [Forward action mark handler]
+# [Forward action mark handler flow]
 
 ### 3.3.2 Restore Handler
 Forward action restoration handler returns reserved buffer value to initial value and enables PFC on unmarked queue.
 
-# [Forward action unmark handler]
+# [Forward action unmark handler flow]
 
 ## 3.3 WD Drop Action
 
