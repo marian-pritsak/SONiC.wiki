@@ -20,7 +20,7 @@
 
 # About this Manual
 This document provides general information about the PFC Watchdog feature implementation in SONiC.
-PFC watchdog is designed to detect and mitigate PFC storm received for each port. PFC pause frames is used in lossless Ethernet to pause the link partner from sending packets. Such back-pressure mechanism could propagate to the whole network and cause the network stop forwarding traffic. PFC watchdog is to detect abnormal back-pressure caused by receiving excessive PFC pause frames, and mitigate such situation by disable PFC caused pause temporarily. PFC watchdog has three function blocks, i.e. detection, mitigation and restoration.
+PFC watchdog is designed to detect and mitigate PFC storm received for each port. PFC pause frames are used in lossless Ethernet to pause the link partner from sending packets. Such back-pressure mechanism could propagate to the whole network and cause the network stop forwarding traffic. PFC watchdog is to detect abnormal back-pressure caused by receiving excessive PFC pause frames, and mitigate such situation by disabling PFC caused pause temporarily. PFC watchdog has three functional blocks, i.e. detection, mitigation and restoration.
 # Scope
 This document describes the high level design of the PFC WD feature.
 # Definitions/Abbreviation
@@ -34,7 +34,6 @@ This document describes the high level design of the PFC WD feature.
 # 1 PFC WD Subsystem Requirements Overview
 ## 1.1 Functional requirements
 
-- Support PFC (M)
 - Support PAUSE duration counters (M)
 - Support egress ACL for drop mitigation action (S)
 
@@ -96,10 +95,11 @@ As different platforms might choose different actions to be performed for mitiga
 ```cpp
 class PfcWdAction
 {
-   virtual sai_status_t DetectHandler(sai_object_t port, uint32_t queueId);
+   virtual sai_status_t MitigateHandler(sai_object_t port, uint32_t queueId);
    virtual sai_status_t RestoreHandler(sai_object_t port, uint32_t queueId);
 };
 ```
+Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
 # 3 Flows
 ## 3.1 Reading SAI Counters
@@ -108,7 +108,7 @@ All port counters are stored in Counters DB. In order to have all required infor
 # [counters thread flow]
 
 ## 3.2 Watchdog Main Thread
-Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration. Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
+Watchdog is a separate thread running as part of orchagent daemon. It is responsible for three main tasks - PFC storm detection, mitigation and restoration.
 
 # [WD thread flow]
 
