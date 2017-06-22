@@ -28,6 +28,7 @@ This document describes the high level design of the PFC WD feature.
 |--------------------------|--------------------------------------------|
 | PFC                      | Priority Flow Control                      |
 | WD                       | Watchdog                                   |
+| ACL                      | Access Control List                        |
 
 # 2 PFC WD Subsystem Requirements Overview
 ## 2.1 Functional requirements
@@ -65,14 +66,14 @@ This document describes the high level design of the PFC WD feature.
     SAI_PORT_STAT_PFC_5_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 5
     SAI_PORT_STAT_PFC_6_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 6
     SAI_PORT_STAT_PFC_7_TX_PAUSE_DURATION  = 1*4DIGIT              ; pause duration on queue 7
-    SAI_PORT_STAT_PFC_0_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 0
-    SAI_PORT_STAT_PFC_1_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 1
-    SAI_PORT_STAT_PFC_2_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 2
-    SAI_PORT_STAT_PFC_3_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 3
-    SAI_PORT_STAT_PFC_4_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 4
-    SAI_PORT_STAT_PFC_5_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 5
-    SAI_PORT_STAT_PFC_6_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 6
-    SAI_PORT_STAT_PFC_7_RX_PKTS            = 1*4DIGIT              ; pause duration on queue 7
+    SAI_PORT_STAT_PFC_0_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 0
+    SAI_PORT_STAT_PFC_1_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 1
+    SAI_PORT_STAT_PFC_2_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 2
+    SAI_PORT_STAT_PFC_3_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 3
+    SAI_PORT_STAT_PFC_4_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 4
+    SAI_PORT_STAT_PFC_5_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 5
+    SAI_PORT_STAT_PFC_6_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 6
+    SAI_PORT_STAT_PFC_7_RX_PKTS            = 1*7DIGIT              ; pause duration on queue 7
     SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_0  = 1*7DIGIT              ; out queue 0 current occupancy in bytes
     SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_1  = 1*7DIGIT              ; out queue 1 current occupancy in bytes
     SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_2  = 1*7DIGIT              ; out queue 2 current occupancy in bytes
@@ -81,3 +82,11 @@ This document describes the high level design of the PFC WD feature.
     SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_5  = 1*7DIGIT              ; out queue 5 current occupancy in bytes
     SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_6  = 1*7DIGIT              ; out queue 6 current occupancy in bytes
     SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES_7  = 1*7DIGIT              ; out queue 7 current occupancy in bytes
+    SAI_QUEUE_STAT_PACKETS_0               = 1*7DIGIT              ; queue 0 tx packets count
+    SAI_QUEUE_STAT_PACKETS_1               = 1*7DIGIT              ; queue 1 tx packets count
+    SAI_QUEUE_STAT_PACKETS_2               = 1*7DIGIT              ; queue 2 tx packets count
+    SAI_QUEUE_STAT_PACKETS_3               = 1*7DIGIT              ; queue 3 tx packets count
+    SAI_QUEUE_STAT_PACKETS_4               = 1*7DIGIT              ; queue 4 tx packets count
+    SAI_QUEUE_STAT_PACKETS_5               = 1*7DIGIT              ; queue 5 tx packets count
+    SAI_QUEUE_STAT_PACKETS_6               = 1*7DIGIT              ; queue 6 tx packets count
+    SAI_QUEUE_STAT_PACKETS_7               = 1*7DIGIT              ; queue 7 tx packets count
