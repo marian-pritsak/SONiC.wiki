@@ -101,6 +101,15 @@ class PfcWdAction
 ```
 Currently drop and forward actions are defined and provide corresponding mark and unmark handlers.
 
+## 2.4 Events for Resetting PFC WD
+There is a set of external events that can fully or partially invalidate current state of watchdog.
+### 2.4.1 Counters Reset
+In case of resetting counters PFC WD is in undefined state and should skip one polling interval.
+### 2.4.2 Port Going Down
+In case if port's state changes to DOWN, all queues marked as stormed, are restored.
+### 2.4.3 Queue Reconfiguration
+Queue configuration must be going through PFC WD proxy in order to make it update its internal state. If PFC is disabled on a queue that was marked as stormed, queue will be restored.
+
 # 3 Flows
 ## 3.1 Reading SAI Counters
 All port counters are stored in Counters DB. In order to have all required information from hardware, watchdog needs to extend it by making syncd read following values from SAI: SAI_PORT_STAT_PFC_[queue]_TX_PAUSE_DURATION, SAI_PORT_STAT_PFC_[queue]_RX_PKTS, SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES, SAI_QUEUE_STAT_PACKETS.
